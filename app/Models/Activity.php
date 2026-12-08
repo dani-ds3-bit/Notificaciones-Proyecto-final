@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Activity extends Model
+{
+    protected $fillable = ['project_id', 'user_id', 'description'];
+
+    public function project()
+    {
+        return $this->belongsTo(Project::class);
+    }
+
+    // puede ser null si el usuario borro su cuenta
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+}
